@@ -1,0 +1,41 @@
+<svg width="140" height="40" viewBox="0 0 140 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo decorativo circular -->
+  <circle cx="20" cy="20" r="18" fill="rgba(255, 255, 255, 0.15)"/>
+  
+  <!-- Icono del micrófono con ondas -->
+  <g id="logo-icon">
+    <!-- Onda izquierda 1 -->
+    <path d="M6 16C6 16 8 13.5 8 11.5C8 9.5 6 7 6 7" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    <!-- Onda izquierda 2 -->
+    <path d="M10 18C10 18 11.5 15 11.5 13C11.5 11 10 8 10 8" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+    
+    <!-- Cuerpo del micrófono -->
+    <rect x="16" y="6" width="8" height="11" rx="4" fill="white"/>
+    <circle cx="20" cy="9" r="1.5" fill="rgba(28, 176, 246, 0.3)"/>
+    
+    <!-- Base del micrófono -->
+    <path d="M14 15C14 18.866 16.686 22 20 22C23.314 22 26 18.866 26 15" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="20" y1="22" x2="20" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="16" y1="27" x2="24" y2="27" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+    
+    <!-- Onda derecha 1 -->
+    <path d="M28.5 18C28.5 18 30 15 30 13C30 11 28.5 8 28.5 8" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+    <!-- Onda derecha 2 -->
+    <path d="M32 16C32 16 34 13.5 34 11.5C34 9.5 32 7 32 7" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  </g>
+  
+  <!-- Texto SpeakUp -->
+  <g id="logo-text">
+    <text x="46" y="26" font-family="'Nunito', system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="white" letter-spacing="-0.5">
+      SpeakUp
+    </text>
+  </g>
+  
+  <!-- Detalles decorativos (chispas) -->
+  <circle cx="38" cy="10" r="1.5" fill="white" opacity="0.6">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="42" cy="8" r="1" fill="white" opacity="0.5">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+</svg>

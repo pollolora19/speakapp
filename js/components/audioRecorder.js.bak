@@ -1,0 +1,91 @@
+let mediaRecorder = null;
+let recordingTimer = null;
+let recordingSeconds = 0;
+let audioContext = null;
+let audioStream = null;
+let audioAnalyser = null;
+let visualizerCanvas = null;
+let visualizerContext = null;
+let animationFrame = null;
+let audioData = null;
+let speechRecognition = null;
+let transcription = '';
+
+function initAudioVisualizer() {
+    visualizerCanvas = document.getElementById('audioVisualizer');
+    visualizerContext = visualizerCanvas.getContext('2d');
+    
+    const rect = visualizerCanvas.getBoundingClientRect();
+    visualizerCanvas.width = rect.width;
+    visualizerCanvas.height = rect.height;
+}
+
+function drawAudioVisualizer() {
+    if (!audioAnalyser || !visualizerCanvas) return;
+
+    const bufferLength = audioAnalyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    audioAnalyser.getByteFrequencyData(dataArray);
+
+    visualizerContext.fillStyle = 'rgb(249, 250, 251)';
+    visualizerContext.fillRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+
+    const barWidth = (visualizerCanvas.width / bufferLength) * 2.5;
+    let barHeight;
+    let x = 0;
+
+    for (let i = 0; i < bufferLength; i++) {
+        barHeight = (dataArray[i] / 255) * visualizerCanvas.height;
+        const hue = (i / bufferLength) * 220 + 180;
+        visualizerContext.fillStyle = `hsla(${hue}, 70%, 60%, 0.8)`;
+
+        visualizerContext.fillRect(
+            x,
+            visualizerCanvas.height - barHeight,
+            barWidth,
+            barHeight
+        );
+
+        x += barWidth + 1;
+    }
+
+    const average = dataArray.reduce((a, b) => a + b) / bufferLength;
+    const levelBar = document.querySelector('.level-bar');
+    if (levelBar) {
+        levelBar.style.width = `${(average / 255) * 100}%`;
+    }
+
+    animationFrame = requestAnimationFrame(drawAudioVisualizer);
+}
+
+async function setupAudioContext(stream) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioStream = audioContext.createMediaStreamSource(stream);
+    audioAnalyser = audioContext.createAnalyser();
+    
+    audioAnalyser.fftSize = 256;
+    audioAnalyser.smoothingTimeConstant = 0.7;
+    
+    audioStream.connect(audioAnalyser);
+    drawAudioVisualizer();
+}
+
+function initSpeechRecognition() {
+    if ('webkitSpeechRecognition' in window) {
+        speechRecognition = new webkitSpeechRecognition();
+        speechRecognition.continuous = true;
+        speechRecognition.interimResults = true;
+        speechRecognition.lang = 'en-US';
+
+        speechRecognition.onresult = (event) => {
+            transcription = '';
+            for (let i = 0; i < event.results.length; i++) {
+                transcription += event.results[i][0].transcript + ' ';
+            }
+        };
+
+        speechRecognition.onerror = (event) => {
+            console.error('Error en el reconocimiento de voz:', event.error);
+        };
+    }
+}

@@ -1,0 +1,1225 @@
+// Data and state
+const tasks = [
+    {
+        id: 1,
+        title: "Presentación Personal",
+        description: "Presenta quién eres, de dónde vienes y qué te gusta hacer. Habla durante 2 minutos.",
+        expressions: [
+            {
+                phrase: "My name is [name] and I'm from [city/country]",
+                example: "My name is John and I'm from London, England.",
+                context: "Inicio de la presentación, información básica"
+            },
+            {
+                phrase: "I work as a [profession] / I study [subject]",
+                example: "I work as a software developer / I study computer science.",
+                context: "Información profesional o académica"
+            },
+            {
+                phrase: "In my free time, I enjoy [activity] and [activity]",
+                example: "In my free time, I enjoy playing tennis and reading books.",
+                context: "Hobbies y tiempo libre"
+            },
+            {
+                phrase: "I'm passionate about [interest] because [reason]",
+                example: "I'm passionate about technology because it helps solve real-world problems.",
+                context: "Intereses personales con explicación"
+            }
+        ],
+        questions: [
+            "¿Cuál es tu trabajo ideal y por qué?",
+            "¿Qué te gusta hacer los fines de semana?",
+            "¿Cuáles son tus metas para el futuro?"
+        ],
+        vocabulary: {
+            professions: ["teacher", "engineer", "doctor", "designer", "programmer"],
+            hobbies: ["reading", "traveling", "cooking", "photography", "sports"],
+            adjectives: ["passionate", "dedicated", "creative", "ambitious", "friendly"]
+        },
+        difficulty: "easy",
+        level: "A1-A2",
+        category: "Introducción"
+    },
+    {
+        id: 2,
+        title: "Entrevista de Trabajo",
+        description: "Responde preguntas típicas de una entrevista laboral en inglés. Practica respuestas profesionales y convincentes.",
+        expressions: [
+            {
+                phrase: "I have [number] years of experience in [field/skill]",
+                example: "I have 5 years of experience in project management.",
+                context: "Experiencia profesional"
+            },
+            {
+                phrase: "My key strengths include [skill], [skill], and [skill]",
+                example: "My key strengths include leadership, problem-solving, and communication.",
+                context: "Fortalezas profesionales"
+            },
+            {
+                phrase: "In my previous role at [company], I [achievement]",
+                example: "In my previous role at ABC Corp, I led a team of 10 developers.",
+                context: "Logros laborales"
+            },
+            {
+                phrase: "I'm particularly interested in this position because [reason]",
+                example: "I'm particularly interested in this position because it aligns with my career goals in AI development.",
+                context: "Motivación por el puesto"
+            }
+        ],
+        questions: [
+            "¿Por qué deberíamos contratarte?",
+            "¿Dónde te ves en 5 años?",
+            "Describe una situación difícil en tu trabajo anterior y cómo la manejaste"
+        ],
+        vocabulary: {
+            skills: ["leadership", "communication", "teamwork", "problem-solving", "adaptability"],
+            achievements: ["increased", "improved", "developed", "managed", "implemented"],
+            adjectives: ["proactive", "reliable", "efficient", "innovative", "detail-oriented"]
+        },
+        difficulty: "medium",
+        level: "B1-B2",
+        category: "Profesional"
+    },
+    {
+        id: 3,
+        title: "Ordenar en un Restaurante",
+        description: "Practica cómo hacer un pedido en un restaurante en inglés, incluyendo preguntas sobre el menú y solicitudes especiales.",
+        expressions: [
+            {
+                phrase: "I'd like to order [dish] with [side dish], please",
+                example: "I'd like to order the grilled salmon with steamed vegetables, please.",
+                context: "Hacer un pedido principal"
+            },
+            {
+                phrase: "Could you recommend [type of dish]?",
+                example: "Could you recommend a vegetarian option?",
+                context: "Pedir recomendaciones"
+            },
+            {
+                phrase: "Does this dish contain [ingredient]?",
+                example: "Does this dish contain nuts? I'm allergic.",
+                context: "Preguntar por ingredientes"
+            },
+            {
+                phrase: "Could I have the bill/check, please?",
+                example: "Could I have the bill, please? We're ready to pay.",
+                context: "Pedir la cuenta"
+            }
+        ],
+        questions: [
+            "¿Cómo pedirías un plato especial que no está en el menú?",
+            "¿Qué dirías si la comida no está a tu gusto?",
+            "¿Cómo preguntarías por recomendaciones del chef?"
+        ],
+        vocabulary: {
+            dishes: ["appetizer", "main course", "dessert", "beverage", "side dish"],
+            cooking_methods: ["grilled", "fried", "baked", "steamed", "roasted"],
+            dietary_terms: ["vegetarian", "vegan", "gluten-free", "dairy-free", "spicy"]
+        },
+        difficulty: "easy",
+        level: "A1-A2",
+        category: "Viajes"
+    },
+    {
+        id: 4,
+        title: "Debate sobre Tecnología",
+        description: "Expresa tu opinión sobre el impacto de la tecnología en la sociedad. Desarrolla argumentos claros y convincentes.",
+        expressions: [
+            {
+                phrase: "In my opinion, [technology/trend] has [impact] because [reason]",
+                example: "In my opinion, social media has transformed communication because it enables instant global connectivity.",
+                context: "Expresar opinión con justificación"
+            },
+            {
+                phrase: "While [point A] is true, we must also consider [point B]",
+                example: "While automation increases efficiency, we must also consider its impact on employment.",
+                context: "Presentar contraargumentos"
+            },
+            {
+                phrase: "Research has shown that [evidence/statistic]",
+                example: "Research has shown that 70% of jobs will be affected by AI in the next decade.",
+                context: "Respaldar argumentos con datos"
+            },
+            {
+                phrase: "Looking ahead, I believe [technology] will [future impact]",
+                example: "Looking ahead, I believe virtual reality will revolutionize education.",
+                context: "Proyecciones futuras"
+            }
+        ],
+        questions: [
+            "¿Cómo crees que la inteligencia artificial afectará al empleo en el futuro?",
+            "¿Cuáles son los beneficios y riesgos de las redes sociales?",
+            "¿Cómo podemos asegurar que la tecnología beneficie a toda la sociedad?"
+        ],
+        vocabulary: {
+            tech_terms: ["artificial intelligence", "automation", "cybersecurity", "blockchain", "cloud computing"],
+            impact_words: ["revolutionary", "disruptive", "transformative", "innovative", "game-changing"],
+            debate_phrases: ["furthermore", "nevertheless", "consequently", "however", "therefore"]
+        },
+        difficulty: "hard",
+        level: "C1-C2",
+        category: "Debate"
+    }
+];
+
+let currentTask = null;
+let recording = null;
+let mediaRecorder = null;
+let recordingTimer = null;
+let recordingSeconds = 0;
+let currentRating = null;
+let currentFilter = 'all';
+let audioContext = null;
+let audioStream = null;
+let audioAnalyser = null;
+let visualizerCanvas = null;
+let visualizerContext = null;
+let animationFrame = null;
+let audioData = null;
+let speechRecognition = null;
+let transcription = '';
+let mispronunciations = [];
+
+let userData = {
+    tasksCompleted: 0,
+    streak: 0,
+    totalTime: 0,
+    recordings: [],
+    habit: null,
+    lastActivity: null
+};
+
+// Persistence
+function loadUserData() {
+    const saved = localStorage.getItem('speakUpData');
+    if (saved) {
+        userData = JSON.parse(saved);
+        updateUI();
+    }
+}
+
+function saveUserData() {
+    localStorage.setItem('speakUpData', JSON.stringify(userData));
+    updateUI();
+}
+
+// UI helpers
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Init
+function init() {
+    loadUserData();
+    renderTasks();
+    setupNavigation();
+    setupPracticeHandlers();
+    setupHabitHandlers();
+    setupFilterHandlers();
+    setupSearchSuggestions();
+    renderRecordingsHistory();
+    initAudioVisualizer();
+    initSpeechRecognition();
+    
+    // Verificar permisos de micrófono al inicio
+    navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(stream => {
+            stream.getTracks().forEach(track => track.stop());
+            document.getElementById('recordBtn').disabled = false;
+            document.getElementById('recordingStatus').textContent = 'Presiona el botón para comenzar a grabar';
+        })
+        .catch(err => {
+            console.error('Error al verificar permisos de micrófono:', err);
+            document.getElementById('recordingStatus').textContent = 'No se puede acceder al micrófono. Verifica los permisos.';
+        });
+}
+
+// Tasks list
+// Función para manejar las sugerencias de búsqueda
+function setupSearchSuggestions() {
+    const searchInput = document.getElementById('searchInput');
+    const suggestionsContainer = document.getElementById('searchSuggestions');
+    let currentFocus = -1;
+
+    // Debounce function para evitar demasiadas actualizaciones
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Función para resaltar el texto coincidente
+    function highlightMatch(text, searchTerm) {
+        if (!searchTerm) return text;
+        const regex = new RegExp(`(${searchTerm})`, 'gi');
+        return text.replace(regex, '<span class="suggestion-match">$1</span>');
+    }
+
+    // Función para generar sugerencias
+    const generateSuggestions = debounce((searchTerm) => {
+        if (!searchTerm || searchTerm.length < 2) {
+            suggestionsContainer.classList.remove('active');
+            return;
+        }
+
+        searchTerm = searchTerm.toLowerCase();
+        const suggestions = [];
+        const addedTitles = new Set();
+
+        // Buscar coincidencias en títulos
+        tasks.forEach(task => {
+            if (task.title.toLowerCase().includes(searchTerm) && !addedTitles.has(task.title)) {
+                suggestions.push({
+                    type: 'task',
+                    title: task.title,
+                    subtitle: task.description,
+                    category: task.category,
+                    level: task.level,
+                    id: task.id
+                });
+                addedTitles.add(task.title);
+            }
+        });
+
+        // Buscar coincidencias en expresiones
+        tasks.forEach(task => {
+            task.expressions.forEach(exp => {
+                if (exp.phrase.toLowerCase().includes(searchTerm)) {
+                    suggestions.push({
+                        type: 'expression',
+                        title: exp.phrase,
+                        subtitle: exp.example,
+                        category: task.title,
+                        taskId: task.id
+                    });
+                }
+            });
+        });
+
+        // Buscar coincidencias en vocabulario
+        tasks.forEach(task => {
+            Object.entries(task.vocabulary).forEach(([category, words]) => {
+                words.forEach(word => {
+                    if (word.toLowerCase().includes(searchTerm)) {
+                        suggestions.push({
+                            type: 'vocabulary',
+                            title: word,
+                            subtitle: `${capitalizeFirst(category.replace('_', ' '))} - ${task.title}`,
+                            category: task.category
+                        });
+                    }
+                });
+            });
+        });
+
+        // Limitar a 8 sugerencias
+        const limitedSuggestions = suggestions.slice(0, 8);
+
+        if (limitedSuggestions.length > 0) {
+            const html = limitedSuggestions.map(suggestion => `
+                <div class="suggestion-item" data-type="${suggestion.type}" ${suggestion.id ? `data-id="${suggestion.id}"` : ''} ${suggestion.taskId ? `data-task-id="${suggestion.taskId}"` : ''}>
+                    <span class="suggestion-icon">
+                        ${suggestion.type === 'task' ? '📝' : suggestion.type === 'expression' ? '💬' : '📚'}
+                    </span>
+                    <div class="suggestion-content">
+                        <div class="suggestion-title">${highlightMatch(suggestion.title, searchTerm)}</div>
+                        <div class="suggestion-subtitle">${highlightMatch(suggestion.subtitle, searchTerm)}</div>
+                    </div>
+                    <span class="suggestion-category">${suggestion.type === 'task' ? suggestion.level : suggestion.category}</span>
+                </div>
+            `).join('');
+
+            suggestionsContainer.innerHTML = html;
+            suggestionsContainer.classList.add('active');
+
+            // Agregar event listeners a las sugerencias
+            document.querySelectorAll('.suggestion-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const type = item.dataset.type;
+                    if (type === 'task') {
+                        startTask(Number(item.dataset.id));
+                    } else if (type === 'expression') {
+                        startTask(Number(item.dataset.taskId));
+                    }
+                    searchInput.value = item.querySelector('.suggestion-title').textContent;
+                    suggestionsContainer.classList.remove('active');
+                });
+            });
+        } else {
+            suggestionsContainer.classList.remove('active');
+        }
+    }, 300);
+
+    // Event listeners
+    searchInput.addEventListener('input', (e) => {
+        generateSuggestions(e.target.value);
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+        const suggestions = document.querySelectorAll('.suggestion-item');
+        if (e.key === 'ArrowDown') {
+            currentFocus++;
+            if (currentFocus >= suggestions.length) currentFocus = 0;
+            highlightSuggestion(suggestions);
+            e.preventDefault();
+        } else if (e.key === 'ArrowUp') {
+            currentFocus--;
+            if (currentFocus < 0) currentFocus = suggestions.length - 1;
+            highlightSuggestion(suggestions);
+            e.preventDefault();
+        } else if (e.key === 'Enter' && currentFocus > -1) {
+            if (suggestions[currentFocus]) {
+                suggestions[currentFocus].click();
+            }
+        } else if (e.key === 'Escape') {
+            suggestionsContainer.classList.remove('active');
+        }
+    });
+
+    // Cerrar sugerencias al hacer clic fuera
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container')) {
+            suggestionsContainer.classList.remove('active');
+        }
+    });
+
+    function highlightSuggestion(suggestions) {
+        suggestions.forEach((s, index) => {
+            if (index === currentFocus) {
+                s.classList.add('suggestion-selected');
+                s.scrollIntoView({ block: 'nearest' });
+            } else {
+                s.classList.remove('suggestion-selected');
+            }
+        });
+    }
+}
+
+function renderTasks() {
+    const container = document.getElementById('tasksList');
+    const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+    
+    let filteredTasks = tasks;
+    if (currentFilter !== 'all') {
+        filteredTasks = filteredTasks.filter(t => t.difficulty === currentFilter);
+    }
+    if (searchTerm) {
+        filteredTasks = filteredTasks.filter(t => 
+            t.title.toLowerCase().includes(searchTerm) ||
+            t.description.toLowerCase().includes(searchTerm) ||
+            t.category.toLowerCase().includes(searchTerm) ||
+            t.expressions.some(e => e.phrase.toLowerCase().includes(searchTerm))
+        );
+    }
+
+    if (filteredTasks.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 3rem 1rem; color: var(--text-secondary);">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
+                <p>No hay tareas que coincidan con tu búsqueda</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = filteredTasks.map(task => `
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">${task.title}</h3>
+                    <p class="card-subtitle">${task.category}</p>
+                </div>
+                <span class="badge ${badgeClass(task.difficulty)}">${task.level}</span>
+            </div>
+            <p class="card-text">${task.description}</p>
+            <div class="task-details">
+                <div class="detail-item">
+                    <span class="detail-icon">📚</span>
+                    <span>${Object.keys(task.vocabulary).length} conjuntos de vocabulario</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">❓</span>
+                    <span>${task.questions.length} preguntas de práctica</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" data-task-id="${task.id}">🎙 Comenzar Práctica</button>
+        </div>
+    `).join('');
+
+    // Attach handlers to newly created buttons
+    container.querySelectorAll('button[data-task-id]').forEach(btn => {
+        btn.addEventListener('click', () => startTask(Number(btn.dataset.taskId)));
+    });
+}
+
+function badgeClass(diff) {
+    return diff === 'easy' ? 'badge-easy' : diff === 'medium' ? 'badge-medium' : 'badge-hard';
+}
+function badgeLabel(diff) {
+    return diff === 'easy' ? 'Fácil' : diff === 'medium' ? 'Medio' : 'Difícil';
+}
+
+// Filters
+function setupFilterHandlers() {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderTasks();
+        });
+    });
+}
+
+// Navigation
+function setupNavigation() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const view = btn.dataset.view;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`${view}-view`).classList.add('active');
+            if (view === 'history') renderRecordingsHistory();
+        });
+    });
+}
+
+// Practice flow
+function startTask(taskId) {
+    currentTask = tasks.find(t => t.id === taskId);
+    currentRating = null;
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('[data-view="practice"]').classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('practice-view').classList.add('active');
+
+    document.getElementById('practiceTaskTitle').textContent = currentTask.title;
+    document.getElementById('practiceTaskCategory').textContent = currentTask.category;
+    document.getElementById('practiceTaskDescription').textContent = currentTask.description;
+
+    const difficultyBadge = document.getElementById('practiceTaskDifficulty');
+    difficultyBadge.textContent = badgeLabel(currentTask.difficulty);
+    difficultyBadge.className = `badge ${badgeClass(currentTask.difficulty)}`;
+
+    document.getElementById('tipsSection').innerHTML = `
+        <div class="tips-section">
+            <div class="tips-title">💡 Recomendaciones para esta práctica:</div>
+            <div class="tip-item">✓ Habla con claridad y en voz natural</div>
+            <div class="tip-item">✓ Usa las expresiones sugeridas</div>
+            <div class="tip-item">✓ No te apresures, tómate tu tiempo</div>
+            <div class="tip-item">✓ Practica la pronunciación antes de grabar</div>
+        </div>
+    `;
+    document.getElementById('tipsSection').style.display = 'block';
+
+    const expressionsSection = document.getElementById('expressionsSection');
+    expressionsSection.style.display = 'block';
+    
+    // Mostrar expresiones con ejemplos y contexto
+    document.getElementById('expressionsList').innerHTML = currentTask.expressions
+        .map(exp => `
+            <div class="expression-card">
+                <div class="expression-header">
+                    <span class="expression-phrase">💬 ${exp.phrase}</span>
+                    <button class="play-expression-btn" data-exp="${escapeHtml(exp.phrase)}">🔊</button>
+                </div>
+                <div class="expression-example">
+                    <span class="example-label">Ejemplo:</span>
+                    <span>${exp.example}</span>
+                </div>
+                <div class="expression-context">
+                    <span class="context-label">Contexto:</span>
+                    <span>${exp.context}</span>
+                </div>
+            </div>
+        `).join('');
+    
+    // Mostrar vocabulario relevante
+    const vocabularyHtml = Object.entries(currentTask.vocabulary)
+        .map(([category, words]) => `
+            <div class="vocabulary-section">
+                <h4 class="vocabulary-title">${capitalizeFirst(category.replace('_', ' '))}:</h4>
+                <div class="vocabulary-words">
+                    ${words.map(word => `
+                        <span class="vocabulary-word" onclick="speakExpression('${word}')">${word} 🔊</span>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    
+    document.getElementById('expressionsList').innerHTML += `
+        <div class="vocabulary-container">
+            <h4 class="mini-title">📚 Vocabulario Relevante</h4>
+            ${vocabularyHtml}
+        </div>
+    `;
+    
+    // Mostrar preguntas de práctica
+    const questionsHtml = `
+        <div class="practice-questions">
+            <h4 class="mini-title">❓ Preguntas de Práctica</h4>
+            <div class="questions-list">
+                ${currentTask.questions.map((q, i) => `
+                    <div class="question-item">
+                        <span class="question-number">${i + 1}.</span>
+                        <span class="question-text">${q}</span>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('expressionsList').innerHTML += questionsHtml;
+
+    // attach play handlers
+    document.querySelectorAll('.play-expression-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakExpression(btn.dataset.exp));
+    });
+
+    document.getElementById('recordBtn').disabled = false;
+    document.getElementById('playbackSection').style.display = 'none';
+    document.getElementById('feedbackSection').style.display = 'none';
+    recording = null;
+}
+
+function escapeHtml(str) {
+    return str.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function speakExpression(text) {
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        speechSynthesis.speak(utterance);
+    } else {
+        showToast('Tu navegador no soporta síntesis de voz');
+    }
+}
+
+function setupPracticeHandlers() {
+    const recordBtn = document.getElementById('recordBtn');
+    const playBtn = document.getElementById('playBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+    const completeBtn = document.getElementById('completeBtn');
+    const retryBtn = document.getElementById('retryBtn');
+
+    recordBtn.addEventListener('click', toggleRecording);
+    playBtn.addEventListener('click', playRecording);
+    retakeBtn.addEventListener('click', retakeRecording);
+    completeBtn.addEventListener('click', completeTask);
+    if (retryBtn) retryBtn.addEventListener('click', retryTask);
+
+    document.querySelectorAll('.emoji-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            currentRating = parseInt(this.dataset.rating);
+            document.getElementById('completeBtn').disabled = false;
+        });
+    });
+}
+
+function initAudioVisualizer() {
+    visualizerCanvas = document.getElementById('audioVisualizer');
+    visualizerContext = visualizerCanvas.getContext('2d');
+    
+    // Ajustar el tamaño del canvas para que coincida con su tamaño visual
+    const rect = visualizerCanvas.getBoundingClientRect();
+    visualizerCanvas.width = rect.width;
+    visualizerCanvas.height = rect.height;
+}
+
+function drawAudioVisualizer() {
+    if (!audioAnalyser || !visualizerCanvas) return;
+
+    const bufferLength = audioAnalyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    audioAnalyser.getByteFrequencyData(dataArray);
+
+    visualizerContext.fillStyle = 'rgb(249, 250, 251)';
+    visualizerContext.fillRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+
+    const barWidth = (visualizerCanvas.width / bufferLength) * 2.5;
+    let barHeight;
+    let x = 0;
+
+    for (let i = 0; i < bufferLength; i++) {
+        barHeight = (dataArray[i] / 255) * visualizerCanvas.height;
+
+        const hue = (i / bufferLength) * 220 + 180; // Color entre cian y azul
+        visualizerContext.fillStyle = `hsla(${hue}, 70%, 60%, 0.8)`;
+
+        visualizerContext.fillRect(
+            x,
+            visualizerCanvas.height - barHeight,
+            barWidth,
+            barHeight
+        );
+
+        x += barWidth + 1;
+    }
+
+    // Actualizar el indicador de nivel
+    const average = dataArray.reduce((a, b) => a + b) / bufferLength;
+    const levelBar = document.querySelector('.level-bar');
+    if (levelBar) {
+        levelBar.style.width = `${(average / 255) * 100}%`;
+    }
+
+    animationFrame = requestAnimationFrame(drawAudioVisualizer);
+}
+
+async function setupAudioContext(stream) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioStream = audioContext.createMediaStreamSource(stream);
+    audioAnalyser = audioContext.createAnalyser();
+    
+    audioAnalyser.fftSize = 256;
+    audioAnalyser.smoothingTimeConstant = 0.7;
+    
+    audioStream.connect(audioAnalyser);
+    drawAudioVisualizer();
+}
+
+function initSpeechRecognition() {
+    if ('webkitSpeechRecognition' in window) {
+        speechRecognition = new webkitSpeechRecognition();
+        speechRecognition.continuous = true;
+        speechRecognition.interimResults = true;
+        speechRecognition.lang = 'en-US';
+
+        speechRecognition.onresult = (event) => {
+            transcription = '';
+            for (let i = 0; i < event.results.length; i++) {
+                transcription += event.results[i][0].transcript + ' ';
+            }
+        };
+
+        speechRecognition.onerror = (event) => {
+            console.error('Error en el reconocimiento de voz:', event.error);
+        };
+    }
+}
+
+function analyzeTranscription() {
+    mispronunciations = [];
+    const words = transcription.toLowerCase().split(' ');
+    const expectedPhrases = currentTask.expressions.map(exp => exp.phrase.toLowerCase());
+    
+    // Análisis simple de palabras mal pronunciadas (simulado)
+    words.forEach(word => {
+        const confidence = Math.random(); // Simulación de confianza de pronunciación
+        if (confidence < 0.7) { // Umbral de confianza
+            mispronunciations.push({
+                word: word,
+                phonetic: getPhoneticRepresentation(word),
+                translation: getTranslation(word),
+                confidence: confidence
+            });
+        }
+    });
+
+    showPronunciationAnalysis();
+}
+
+function showPronunciationAnalysis() {
+    const container = document.getElementById('mispronunciationsList');
+    const analysisSection = document.getElementById('pronunciationAnalysis');
+    
+    if (mispronunciations.length > 0) {
+        container.innerHTML = mispronunciations.map(item => `
+            <div class="mispronounced-word">
+                <div class="word-info">
+                    <div class="word-text">${item.word}</div>
+                    <div class="word-phonetic">${item.phonetic}</div>
+                    <div class="word-translation">${item.translation}</div>
+                </div>
+                <div class="word-controls">
+                    <button class="word-play-btn" onclick="speakWord('${item.word}')">🔊</button>
+                    <button class="word-practice-btn" onclick="practicePronunciation('${item.word}')">👄</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Agregar tips de mejora
+        container.innerHTML += `
+            <div class="pronunciation-improvement">
+                <h5>Tips de mejora:</h5>
+                <div class="pronunciation-tip">
+                    <span class="tip-icon">✓</span>
+                    <span>Escucha la pronunciación correcta y repite varias veces</span>
+                </div>
+                <div class="pronunciation-tip">
+                    <span class="tip-icon">✓</span>
+                    <span>Presta atención a los sonidos específicos marcados</span>
+                </div>
+            </div>
+        `;
+
+        analysisSection.style.display = 'block';
+    }
+}
+
+function getPhoneticRepresentation(word) {
+    // Simulación de representación fonética
+    const phoneticMap = {
+        'hello': '/həˈloʊ/',
+        'world': '/wɜːrld/',
+        'thank': '/θæŋk/',
+        'you': '/juː/',
+        // Agregar más mappings según sea necesario
+    };
+    return phoneticMap[word] || '/.../' ;
+}
+
+function getTranslation(word) {
+    // Simulación de traducción
+    const translations = {
+        'hello': 'hola',
+        'world': 'mundo',
+        'thank': 'gracias',
+        'you': 'tú/usted',
+        // Agregar más traducciones según sea necesario
+    };
+    return translations[word] || '...';
+}
+
+function speakWord(word) {
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.8;
+        speechSynthesis.speak(utterance);
+    }
+}
+
+function practicePronunciation(word) {
+    // Implementar lógica para práctica específica de palabra
+    showToast(`Practicando la palabra: ${word}`);
+}
+
+async function toggleRecording() {
+    const recordBtn = document.getElementById('recordBtn');
+    const statusText = document.getElementById('recordingStatus');
+    const recordingControls = recordBtn.closest('.recording-controls');
+
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+        // Detener la grabación
+        mediaRecorder.stop();
+        recordBtn.classList.remove('recording');
+        recordBtn.classList.remove('stop');
+        recordBtn.textContent = '🎙';
+        statusText.textContent = 'Grabación completada';
+        recordingControls.classList.remove('recording-active');
+        clearInterval(recordingTimer);
+        
+        // Detener el visualizador y el reconocimiento de voz
+        if (animationFrame) {
+            cancelAnimationFrame(animationFrame);
+        }
+        if (audioContext) {
+            audioContext.close();
+        }
+        if (speechRecognition) {
+            speechRecognition.stop();
+            // Analizar la transcripción después de un breve retraso
+            setTimeout(analyzeTranscription, 500);
+        }
+        visualizerContext.clearRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+    } else {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true
+                }
+            });
+
+            // Inicializar el visualizador de audio
+            await setupAudioContext(stream);
+            
+            const chunks = [];
+            mediaRecorder = new MediaRecorder(stream, {
+                mimeType: 'audio/webm;codecs=opus'
+            });
+
+            mediaRecorder.ondataavailable = e => chunks.push(e.data);
+            mediaRecorder.onstop = () => {
+                recording = new Blob(chunks, { type: 'audio/webm' });
+                document.getElementById('playbackSection').style.display = 'block';
+                stream.getTracks().forEach(track => track.stop());
+                showToast('✅ Grabación guardada');
+            };
+
+            mediaRecorder.start();
+            recordBtn.classList.add('recording');
+            recordBtn.classList.add('stop');
+            recordBtn.textContent = '⏹';
+            statusText.textContent = 'Grabando... Presiona para detener';
+            recordingControls.classList.add('recording-active');
+
+            // Iniciar reconocimiento de voz
+            if (speechRecognition) {
+                transcription = '';
+                speechRecognition.start();
+            }
+
+            recordingSeconds = 0;
+            updateRecordingTimer();
+            recordingTimer = setInterval(() => {
+                recordingSeconds++;
+                updateRecordingTimer();
+            }, 1000);
+
+        } catch (err) {
+            console.error('Error al acceder al micrófono:', err);
+            showToast('❌ No se pudo acceder al micrófono');
+            statusText.textContent = 'Error al acceder al micrófono. Verifica los permisos.';
+        }
+    }
+}
+
+function updateRecordingTimer() {
+    const minutes = Math.floor(recordingSeconds / 60);
+    const seconds = recordingSeconds % 60;
+    document.getElementById('recordingTimer').textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+}
+
+function playRecording() {
+    if (recording) {
+        const audio = new Audio(URL.createObjectURL(recording));
+        audio.play();
+        showToast('▶ Reproduciendo grabación');
+    }
+}
+
+function retakeRecording() {
+    recording = null;
+    currentRating = null;
+    document.getElementById('playbackSection').style.display = 'none';
+    document.getElementById('recordingTimer').textContent = '00:00';
+    document.getElementById('recordingStatus').textContent = 'Presiona el botón para comenzar a grabar';
+    document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+    recordingSeconds = 0;
+    showToast('🔄 Listo para una nueva grabación');
+}
+
+function retryTask() {
+    document.getElementById('feedbackSection').style.display = 'none';
+    document.getElementById('playbackSection').style.display = 'none';
+    document.getElementById('recordingTimer').textContent = '00:00';
+    document.getElementById('recordingStatus').textContent = 'Presiona el botón para comenzar a grabar';
+    recording = null;
+    currentRating = null;
+    recordingSeconds = 0;
+    document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+    showToast('🔄 Intenta nuevamente');
+}
+
+function completeTask() {
+    if (!recording || !currentRating) return;
+
+    userData.tasksCompleted++;
+    userData.totalTime += Math.floor(recordingSeconds / 60);
+
+    const recordingData = {
+        id: Date.now(),
+        taskId: currentTask.id,
+        taskTitle: currentTask.title,
+        duration: recordingSeconds,
+        rating: currentRating,
+        timestamp: new Date().toISOString(),
+        date: new Date().toLocaleDateString('es-ES')
+    };
+
+    userData.recordings.push(recordingData);
+
+    const today = new Date().toDateString();
+    const lastActivity = userData.lastActivity;
+    if (lastActivity !== today) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        if (lastActivity === yesterday.toDateString()) {
+            userData.streak++;
+        } else {
+            userData.streak = 1;
+        }
+        userData.lastActivity = today;
+    }
+
+    saveUserData();
+    showFeedback();
+    showToast('🎉 ¡Tarea completada!');
+}
+
+function showFeedback() {
+    const feedbackSection = document.getElementById('feedbackSection');
+    const feedbackContent = `
+    <div class="feedback-section">
+        <div style="font-weight: 600; margin-bottom: 0.75rem;">📝 Retroalimentación Detallada</div>
+        <div id="feedbackContent"></div>
+        <div id="expressionsFeedback" class="expressions-feedback"></div>
+        <div id="pronunciationFeedback" class="pronunciation-feedback"></div>
+        <div class="feedback-actions">
+            <button class="btn btn-primary" id="retryBtn">🔄 Intentar nuevamente</button>
+            <button class="btn btn-secondary" id="viewDetailedFeedbackBtn">📊 Ver análisis detallado</button>
+        </div>
+    </div>`;
+
+    let feedback = '';
+    if (currentRating <= 2) {
+        feedback = `
+            <div class="feedback-overview">
+                <h4>Aspectos a mejorar:</h4>
+                <div class="feedback-point">
+                    <div class="error-highlight">Ritmo y Fluidez</div>
+                    <div class="correction">
+                        → Intenta mantener un ritmo más constante
+                        → Haz pausas naturales en las comas y puntos
+                        → Practica la velocidad del habla
+                    </div>
+                </div>
+                <div class="feedback-point">
+                    <div class="error-highlight">Uso de Expresiones</div>
+                    <div class="correction">
+                        → Incorpora más frases del vocabulario dado
+                        → Estructura mejor tus ideas
+                        → Usa conectores para mejorar la fluidez
+                    </div>
+                </div>
+                <div class="feedback-point">
+                    <div class="error-highlight">Pronunciación</div>
+                    <div class="correction">
+                        → Practica los sonidos específicos marcados abajo
+                        → Cuida la entonación en preguntas
+                        → Mejora el énfasis en palabras clave
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Añadir feedback específico de expresiones usadas vs esperadas
+        const expressionsFeedback = `
+            <div class="expressions-analysis">
+                <h4>Análisis de Expresiones:</h4>
+                <div class="expected-expressions">
+                    <h5>Expresiones esperadas que no se utilizaron:</h5>
+                    <ul>
+                        ${currentTask.expressions.map(exp => `
+                            <li>
+                                <span class="missing-expression">${exp.phrase}</span>
+                                <button class="practice-btn" onclick="speakExpression('${escapeHtml(exp.phrase)}')">🔊 Practicar</button>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            </div>
+        `;
+        document.getElementById('expressionsFeedback').innerHTML = expressionsFeedback;
+        
+    } else if (currentRating === 3) {
+        feedback = `
+            <div class="feedback-overview">
+                <h4>Buen trabajo. Puntos de mejora:</h4>
+                <div class="feedback-point">
+                    <div class="error-highlight">Fluidez y Conexión</div>
+                    <div class="correction">
+                        → Conecta mejor las ideas entre sí
+                        → Reduce las pausas entre frases
+                        → Mantén un ritmo más natural
+                    </div>
+                </div>
+                <div class="feedback-point">
+                    <div class="error-highlight">Vocabulario</div>
+                    <div class="correction">
+                        → Amplía el uso de expresiones variadas
+                        → Incluye más vocabulario específico del tema
+                        → Practica sinónimos y variaciones
+                    </div>
+                </div>
+            </div>
+        `;
+    } else {
+        feedback = `
+            <div class="feedback-overview success">
+                <h4>¡Excelente trabajo! �</h4>
+                <div class="success-point">
+                    ✓ Excelente uso de expresiones y vocabulario
+                </div>
+                <div class="success-point">
+                    ✓ Buena estructura y coherencia en el discurso
+                </div>
+                <div class="success-point">
+                    ✓ Pronunciación clara y natural
+                </div>
+                <div class="next-steps">
+                    <h5>Próximos pasos sugeridos:</h5>
+                    <ul>
+                        <li>Intenta tareas más desafiantes</li>
+                        <li>Practica con diferentes acentos</li>
+                        <li>Aumenta la velocidad manteniendo la claridad</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    }
+
+    document.getElementById('feedbackSection').innerHTML = feedbackContent;
+    document.getElementById('feedbackSection').querySelector('#feedbackContent').innerHTML = feedback;
+    document.getElementById('feedbackSection').style.display = 'block';
+    document.getElementById('playbackSection').style.display = 'none';
+
+    // attach retry handler
+    const retryBtn = document.getElementById('retryBtn');
+    if (retryBtn) retryBtn.addEventListener('click', retryTask);
+}
+
+// History
+function renderRecordingsHistory() {
+    const container = document.getElementById('recordingsList');
+
+    if (userData.recordings.length === 0) {
+        container.innerHTML = `
+            <div style="text-align:center; padding:2rem; color: var(--text-secondary);">
+                <div style="font-size:3rem; margin-bottom:1rem;">🎙</div>
+                <p>Aún no tienes grabaciones</p>
+                <p style="font-size:0.85rem; margin-top:0.5rem;">Completa tu primera práctica para verla aquí</p>
+            </div>
+        `;
+        return;
+    }
+
+    const sortedRecordings = [...userData.recordings].reverse();
+
+    container.innerHTML = sortedRecordings.map(rec => {
+        const minutes = Math.floor(rec.duration / 60);
+        const seconds = rec.duration % 60;
+        const durationText = `${minutes}:${String(seconds).padStart(2,'0')}`;
+        const ratingEmoji = ['😞','😐','🙂','😊','🤩'][rec.rating -1];
+
+        return `
+            <div class="recording-item">
+                <div class="recording-header">
+                    <div>
+                        <div style="font-weight:600;">${rec.taskTitle}</div>
+                        <div class="recording-date">📅 ${rec.date}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:1.5rem;">${ratingEmoji}</div>
+                        <div class="recording-duration">⏱ ${durationText}</div>
+                    </div>
+                </div>
+                <div class="recording-actions">
+                    <button class="btn btn-secondary small-btn" data-play-id="${rec.id}">▶ Escuchar</button>
+                    <button class="btn btn-danger small-btn" data-delete-id="${rec.id}">🗑 Eliminar</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    // attach handlers
+    container.querySelectorAll('[data-play-id]').forEach(b => {
+        b.addEventListener('click', () => playHistoricalRecording(Number(b.dataset.playId)));
+    });
+    container.querySelectorAll('[data-delete-id]').forEach(b => {
+        b.addEventListener('click', () => deleteRecording(Number(b.dataset.deleteId)));
+    });
+}
+
+function playHistoricalRecording(id) {
+    showToast('ℹ Las grabaciones anteriores no están disponibles en esta sesión');
+}
+
+function deleteRecording(id) {
+    if (confirm('¿Estás seguro de que quieres eliminar esta grabación?')) {
+        userData.recordings = userData.recordings.filter(r => r.id !== id);
+        saveUserData();
+        renderRecordingsHistory();
+        showToast('🗑 Grabación eliminada');
+    }
+}
+
+// Habits
+function setupHabitHandlers() {
+    document.getElementById('saveHabitBtn').addEventListener('click', saveHabit);
+    const deactivateBtn = document.getElementById('deactivateHabitBtn');
+    if (deactivateBtn) deactivateBtn.addEventListener('click', deactivateHabit);
+}
+
+function saveHabit() {
+    const time = document.getElementById('practiceTime').value;
+    const quietPlace = document.getElementById('quietPlace').checked;
+    const withHeadphones = document.getElementById('withHeadphones').checked;
+    const dailyReminder = document.getElementById('dailyReminder').checked;
+
+    userData.habit = { time, conditions: { quietPlace, withHeadphones }, reminder: dailyReminder, active: true };
+    saveUserData();
+    showToast('📅 ¡Hábito guardado!');
+    updateHabitUI();
+}
+
+function deactivateHabit() {
+    if (confirm('¿Deseas desactivar tu hábito de práctica?')) {
+        userData.habit = null;
+        saveUserData();
+        updateHabitUI();
+        showToast('❌ Hábito desactivado');
+    }
+}
+
+function updateHabitUI() {
+    const activeCard = document.getElementById('activeHabitCard');
+    if (userData.habit && userData.habit.active) {
+        activeCard.style.display = 'block';
+        activeCard.innerHTML = `
+            <h3 class="card-title">✅ Hábito Activo</h3>
+            <p style="color: var(--text-secondary); margin:0.5rem 0;">Tu práctica diaria está configurada</p>
+            <div style="background:var(--bg-secondary); padding:1rem; border-radius:8px; margin:1rem 0;">
+                <p><strong>⏰ Hora:</strong> <span id="activeTime">${userData.habit.time}</span></p>
+                <p><strong>🔥 Racha:</strong> <span id="activeStreak">${userData.streak}</span> días</p>
+            </div>
+            <button class="btn btn-danger" id="deactivateHabitBtn">❌ Desactivar</button>
+        `;
+        const deactivateBtn = document.getElementById('deactivateHabitBtn');
+        if (deactivateBtn) deactivateBtn.addEventListener('click', deactivateHabit);
+    } else {
+        activeCard.style.display = 'none';
+    }
+}
+
+// Update UI counts
+function updateUI() {
+    document.getElementById('streakCount').textContent = userData.streak;
+    document.getElementById('totalTasks').textContent = userData.tasksCompleted;
+    document.getElementById('totalStreak').textContent = userData.streak;
+    document.getElementById('totalTime').textContent = userData.totalTime;
+    document.getElementById('totalRecordings').textContent = userData.recordings.length;
+    document.getElementById('streakGoal').textContent = `${userData.streak}/7`;
+
+    const streakPercent = Math.min((userData.streak / 7) * 100, 100);
+    document.getElementById('streakProgress').style.width = `${streakPercent}%`;
+
+    updateHabitUI();
+}
+
+// Utilities
+function escapeHtml(str) { return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+// Start
+init();
+
+// Expose for debugging
+window.__speakUp = { tasks, userData };

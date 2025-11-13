@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SpeakUp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1cb0f6">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <title>SpeakUp - Práctica de Speaking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Layer: Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" id="logoBtn" style="cursor: pointer;">
+                <img src="assets/logo.svg" alt="SpeakUp Logo" class="logo-image">
+            </div>
+            <div class="streak">
+                <span class="streak-icon">🔥</span>
+                <span id="streakCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layer: Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main">
+        <button class="nav-btn active" data-view="tasks">📝 Tareas</button>
+        <button class="nav-btn" data-view="practice">🎙 Práctica</button>
+        <button class="nav-btn" data-view="history">📚 Historial</button>
+        <button class="nav-btn" data-view="habits">⏰ Hábitos</button>
+        <button class="nav-btn" data-view="progress">📊 Progreso</button>
+    </nav>
+
+    <!-- Layer: Main Content (Views organized by sections) -->
+    <main class="main" role="main">
+        <!-- Tasks View -->
+        <section id="tasks-view" class="view active" aria-labelledby="tasks-heading">
+            <h2 id="tasks-heading" class="sr-only">Tareas</h2>
+            <div class="search-bar">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Buscar tareas..." class="search-input" autocomplete="off">
+                    <button class="search-btn">🔍</button>
+                    <div id="searchSuggestions" class="search-suggestions"></div>
+                </div>
+            </div>
+            <div class="filter-tabs" role="tablist">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="easy">Principiante (A1-A2)</button>
+                <button class="filter-btn" data-filter="medium">Intermedio (B1-B2)</button>
+                <button class="filter-btn" data-filter="hard">Avanzado (C1-C2)</button>
+            </div>
+            <div id="tasksList" aria-live="polite"></div>
+        </section>
+
+        <!-- Practice View -->
+        <section id="practice-view" class="view" aria-labelledby="practice-heading">
+            <h2 id="practice-heading" class="sr-only">Práctica</h2>
+
+            <article class="card" id="practiceCard">
+                <header class="card-header">
+                    <div>
+                        <h3 class="card-title" id="practiceTaskTitle">Selecciona una tarea</h3>
+                        <p class="card-subtitle" id="practiceTaskCategory"></p>
+                    </div>
+                    <span class="badge" id="practiceTaskDifficulty"></span>
+                </header>
+
+                <p id="practiceTaskDescription" class="card-text" style="color: var(--text-secondary);">
+                    Comienza seleccionando una tarea desde la pestaña de Tareas.
+                </p>
+
+                <div id="tipsSection" style="display: none;"></div>
+
+                <div id="expressionsSection" style="display: none;">
+                    <h4 class="mini-title">💬 Expresiones útiles</h4>
+                    <p class="card-subtitle">Escucha y practica cada expresión antes de grabar</p>
+                    <div class="expressions-list" id="expressionsList"></div>
+                </div>
+
+                <!-- Ayuda durante la grabación -->
+                <div id="recordingHelpSection" style="display: none;">
+                    <div class="recording-help-card">
+                        <h4 class="mini-title">📝 Qué decir ahora</h4>
+                        <div id="recordingHelpContent" class="recording-help-content"></div>
+                    </div>
+                </div>
+
+                <div class="recording-controls">
+                    <div class="audio-visualizer">
+                        <canvas id="audioVisualizer"></canvas>
+                    </div>
+                    <div class="recording-main-controls">
+                        <div class="recording-buttons">
+                            <button class="record-btn" id="recordBtn" disabled aria-pressed="false">🎙</button>
+                            <button class="pause-btn" id="pauseBtn" disabled aria-pressed="false" title="Pausar">⏸</button>
+                        </div>
+                        <div class="recording-info">
+                            <div class="recording-timer" id="recordingTimer">00:00</div>
+                            <p id="recordingStatus" class="recording-status">Presiona el botón para comenzar a grabar</p>
+                        </div>
+                    </div>
+                    <div id="levelIndicator" class="level-indicator">
+                        <div class="level-bar"></div>
+                    </div>
+                </div>
+
+                <div id="playbackSection" style="display: none;">
+                    <div class="playback-controls">
+                        <button class="btn btn-secondary small-btn" id="playBtn">▶ Escuchar</button>
+                        <button class="btn btn-secondary small-btn" id="pausePlaybackBtn" style="display: none;">⏸ Pausar</button>
+                        <button class="btn btn-secondary small-btn" id="retakeBtn">🔄 Rehacer</button>
+                    </div>
+
+                    <div class="rating-area">
+                        <p class="card-title" style="text-align: center; font-size:1rem;">¿Cómo te fue en esta práctica?</p>
+                        <div class="emoji-rating" id="emojiRating">
+                            <button class="emoji-btn" data-rating="1">😞</button>
+                            <button class="emoji-btn" data-rating="2">😐</button>
+                            <button class="emoji-btn" data-rating="3">🙂</button>
+                            <button class="emoji-btn" data-rating="4">😊</button>
+                            <button class="emoji-btn" data-rating="5">🤩</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success" id="completeBtn" style="margin-top: 0.5rem;" disabled>
+                        ✅ Completar Tarea
+                    </button>
+                </div>
+
+                <div id="feedbackSection" style="display: none;"></div>
+                
+                <div id="pronunciationAnalysis" style="display: none;">
+                    <div class="pronunciation-header">
+                        <h4 class="mini-title">🎯 Análisis de Pronunciación</h4>
+                        <p class="card-subtitle">Palabras que necesitan práctica:</p>
+                    </div>
+                    <div class="pronunciation-list" id="mispronunciationsList"></div>
+                    <div class="practice-section">
+                        <h4 class="mini-title">Práctica de pronunciación</h4>
+                        <div class="practice-controls">
+                            <button class="btn btn-primary" id="practiceAllBtn">🔊 Practicar todas</button>
+                            <button class="btn btn-secondary" id="recordPracticeBtn">🎙 Grabar práctica</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- History View -->
+        <section id="history-view" class="view" aria-labelledby="history-heading">
+            <h2 id="history-heading" class="sr-only">Historial</h2>
+            <article class="card">
+                <h3 class="card-title">📚 Historial de Grabaciones</h3>
+                <p class="card-subtitle">Revisa tus prácticas anteriores ordenadas por fecha</p>
+                <div class="recordings-history" id="recordingsList"></div>
+            </article>
+        </section>
+
+        <!-- Habits View -->
+        <section id="habits-view" class="view" aria-labelledby="habits-heading">
+            <h2 id="habits-heading" class="sr-only">Hábitos</h2>
+
+            <!-- Racha Actual - Hero Card -->
+            <article class="card habit-hero-card">
+                <div class="habit-hero-content">
+                    <div class="habit-hero-icon">🔥</div>
+                    <div class="habit-hero-stats">
+                        <div class="habit-hero-number" id="currentStreak">0</div>
+                        <div class="habit-hero-label">días de racha</div>
+                    </div>
+                </div>
+                <div class="habit-hero-message" id="streakMessage">
+                    ¡Comienza tu racha hoy! 🚀
+                </div>
+                <div class="habit-progress-ring">
+                    <svg width="120" height="120" class="progress-ring">
+                        <circle cx="60" cy="60" r="54" class="progress-ring-circle-bg"></circle>
+                        <circle cx="60" cy="60" r="54" class="progress-ring-circle" id="progressRingCircle"></circle>
+                    </svg>
+                    <div class="progress-ring-text" id="progressRingText">0%</div>
+                </div>
+            </article>
+
+            <!-- Calendario de Actividad -->
+            <article class="card">
+                <h3 class="card-title">📅 Tu Actividad</h3>
+                <p class="card-subtitle">Últimas 4 semanas</p>
+                <div class="activity-calendar" id="activityCalendar"></div>
+                <div class="activity-legend">
+                    <span class="legend-item">
+                        <span class="legend-dot legend-none"></span> Sin práctica
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-dot legend-light"></span> 1-2 tareas
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-dot legend-medium"></span> 3-4 tareas
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-dot legend-high"></span> 5+ tareas
+                    </span>
+                </div>
+            </article>
+
+            <!-- Metas Diarias -->
+            <article class="card">
+                <h3 class="card-title">🎯 Meta Diaria</h3>
+                <div class="daily-goal-container">
+                    <div class="goal-selector">
+                        <label class="input-label">Tareas por día:</label>
+                        <div class="goal-buttons">
+                            <button class="goal-btn" data-goal="1">1</button>
+                            <button class="goal-btn active" data-goal="3">3</button>
+                            <button class="goal-btn" data-goal="5">5</button>
+                            <button class="goal-btn" data-goal="10">10</button>
+                        </div>
+                    </div>
+                    <div class="goal-progress-container">
+                        <div class="goal-progress-header">
+                            <span>Hoy</span>
+                            <span id="goalProgressText">0/3 tareas</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="dailyGoalProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Configurar Recordatorios -->
+            <article class="card">
+                <h3 class="card-title">⏰ Recordatorios</h3>
+                <p class="card-subtitle">Establece tu rutina de práctica</p>
+
+                <div class="reminder-config">
+                    <div class="input-group">
+                        <label class="input-label" for="practiceTime">
+                            <span class="label-icon">🕐</span>
+                            Hora de práctica
+                        </label>
+                        <input type="time" id="practiceTime" class="input-field" value="08:00">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">
+                            <span class="label-icon">📆</span>
+                            Días de la semana
+                        </label>
+                        <div class="days-selector">
+                            <button class="day-btn active" data-day="1">L</button>
+                            <button class="day-btn active" data-day="2">M</button>
+                            <button class="day-btn active" data-day="3">X</button>
+                            <button class="day-btn active" data-day="4">J</button>
+                            <button class="day-btn active" data-day="5">V</button>
+                            <button class="day-btn" data-day="6">S</button>
+                            <button class="day-btn" data-day="7">D</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">
+                            <span class="label-icon">🔔</span>
+                            Tipo de notificación
+                        </label>
+                        <select id="notificationType" class="input-field">
+                            <option value="gentle">Suave 🔕</option>
+                            <option value="normal" selected>Normal 🔔</option>
+                            <option value="strong">Insistente 🔊</option>
+                        </select>
+                    </div>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span class="label-icon">✨</span>
+                            Mensajes motivacionales
+                        </label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="motivationalMessages" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span class="label-icon">🏆</span>
+                            Alertas de logros
+                        </label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="achievementAlerts" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary" id="saveHabitBtn">
+                        <span class="btn-icon">💾</span>
+                        Guardar Configuración
+                    </button>
+                </div>
+            </article>
+
+            <!-- Logros y Recompensas -->
+            <article class="card">
+                <h3 class="card-title">🏆 Logros</h3>
+                <p class="card-subtitle">Desbloquea insignias practicando</p>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">🔥</div>
+                        <div class="badge-name">Primera Racha</div>
+                        <div class="badge-desc">3 días seguidos</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">⭐</div>
+                        <div class="badge-name">Practicante</div>
+                        <div class="badge-desc">10 tareas completadas</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">🎯</div>
+                        <div class="badge-name">Consistente</div>
+                        <div class="badge-desc">7 días de racha</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">💎</div>
+                        <div class="badge-name">Dedicado</div>
+                        <div class="badge-desc">30 días de racha</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">🚀</div>
+                        <div class="badge-name">Experto</div>
+                        <div class="badge-desc">50 tareas completadas</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">👑</div>
+                        <div class="badge-name">Maestro</div>
+                        <div class="badge-desc">100 días de racha</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Estadísticas de Hábitos -->
+            <article class="card">
+                <h3 class="card-title">📊 Estadísticas</h3>
+                <div class="habit-stats-grid">
+                    <div class="habit-stat">
+                        <div class="habit-stat-icon">📈</div>
+                        <div class="habit-stat-value" id="bestStreak">0</div>
+                        <div class="habit-stat-label">Mejor racha</div>
+                    </div>
+                    <div class="habit-stat">
+                        <div class="habit-stat-icon">�</div>
+                        <div class="habit-stat-value" id="totalDays">0</div>
+                        <div class="habit-stat-label">Días activos</div>
+                    </div>
+                    <div class="habit-stat">
+                        <div class="habit-stat-icon">⚡</div>
+                        <div class="habit-stat-value" id="weekCompletion">0%</div>
+                        <div class="habit-stat-label">Esta semana</div>
+                    </div>
+                    <div class="habit-stat">
+                        <div class="habit-stat-icon">🎯</div>
+                        <div class="habit-stat-value" id="goalsMet">0</div>
+                        <div class="habit-stat-label">Metas cumplidas</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Progress View -->
+        <section id="progress-view" class="view" aria-labelledby="progress-heading">
+            <h2 id="progress-heading" class="sr-only">Progreso</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTasks">0</div>
+                    <div class="stat-label">Tareas completadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalStreak">0</div>
+                    <div class="stat-label">Racha actual</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTime">0</div>
+                    <div class="stat-label">Minutos practicados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRecordings">0</div>
+                    <div class="stat-label">Grabaciones</div>
+                </div>
+            </div>
+
+            <article class="card">
+                <h3 class="card-title">📈 Tu Progreso</h3>
+                <p class="card-subtitle">¡Sigue practicando! La consistencia es clave para mejorar tu fluidez.</p>
+            </article>
+
+            <article class="card">
+                <h3 class="card-title">🎯 Próximas Metas</h3>
+                <div style="margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Racha de 7 días</span>
+                        <span id="streakGoal">0/7</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="streakProgress" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script defer src="js/utils/animations.js"></script>
+    <script defer src="js/utils/navigation.js"></script>
+    <script defer src="js/components/audioRecorder.js"></script>
+    <script defer src="js/components/audioVisualizer.js"></script>
+    <script defer src="js/components/toast.js"></script>
+    <script defer src="js/data/tasksData.js"></script>
+    <script defer src="js/views/habitsView.js"></script>
+    <script defer src="js/app.js"></script>
+</body>
+</html>

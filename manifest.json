@@ -1,0 +1,21 @@
+{
+  "name": "SpeakUp - Práctica de Speaking",
+  "short_name": "SpeakUp",
+  "description": "Mejora tu speaking en inglés con práctica interactiva",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#1cb0f6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "lang": "es-ES"
+}
